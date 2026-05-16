@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>癌症風險評估 | 科學篩查 · 防癌早知道</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', 'Noto Sans TC', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            color: #1e2f3b;
+            line-height: 1.5;
+            padding: 1.2rem;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 1.8rem 2rem 2.5rem;
+        }
+        h1 {
+            font-size: 1.8rem;
+            border-left: 7px solid #c44536;
+            padding-left: 1rem;
+            margin-bottom: 0.5rem;
+            color: #2c4b3a;
+        }
+        .sub {
+            color: #5a6f7a;
+            margin-bottom: 1.8rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #d4dee4;
+            padding-bottom: 0.6rem;
+        }
+        .risk-intro {
+            background: #fef6e0;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid #c44536;
+            font-size: 0.95rem;
+        }
+        .quiz-section {
+            background: #f9fbfd;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #dee6ed;
+            margin-bottom: 2rem;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            align-items: center;
+        }
+        .form-field {
+            flex: 1;
+            min-width: 180px;
+        }
+        label {
+            font-weight: 600;
+            color: #2c4b3a;
+            margin-right: 0.5rem;
+        }
+        input, select {
+            padding: 0.5rem;
+            border-radius: 1rem;
+            border: 1px solid #ccd7df;
+            font-size: 0.9rem;
+            background: white;
+        }
+        .question-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin: 1rem 0;
+        }
+        .q-item {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+        }
+        .q-text {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #f1f5f9;
+            padding: 0.2rem 1rem;
+            border-radius: 2rem;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        button.primary {
+            background: #c44536;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.primary:hover {
+            background: #a53528;
+        }
+        .result-area {
+            background: #eaf4e8;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            border-left: 6px solid #2b7a4b;
+        }
+        .tab-section {
+            margin-top: 1.2rem;
+        }
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 2px solid #cddfd0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .tab-btn {
+            background: #edf2ec;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: #2c5a44;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .tab-btn.active {
+            background: #c44536;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            border: 1px solid #e0ebdd;
+        }
+        .tab-content.active-content {
+            display: block;
+        }
+        .risk-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+        .high { background: #fcd9d4; color: #b13b2a; }
+        .medium { background: #fff0cf; color: #b46f0f; }
+        .low { background: #d9f0e1; color: #2a7342; }
+        .suggestion-card {
+            background: #fefef7;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .options label { font-size: 0.75rem; }
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #8aa0ad;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🩺 癌症風險篩查 · 早篩早安心</h1>
+    <div class="sub">基於高危因素評估，提供個人化防癌篩查建議</div>
+    <div class="risk-intro">
+        📌 癌症是可防可治的慢性病。透過評估遺傳、生活及疾病史中的高危因素，制定針對性篩查方案，可顯著降低晚期風險。請如實填寫以下問卷，獲取您的專屬篩查報告。
+    </div>
+
+    <!-- 問卷區塊 -->
+    <div class="quiz-section">
+        <div class="form-row">
+            <div class="form-field"><label>📅 年齡：</label><input type="number" id="age" value="45" min="18" max="75" step="1" style="width:100px"></div>
+            <div class="form-field"><label>⚥ 性別：</label>
+                <select id="gender"><option value="女">女</option><option value="男">男</option></select>
+            </div>
+            <div class="form-field"><label>📏 身高(cm)：</label><input type="number" id="height" value="165" step="1" style="width:100px"></div>
+            <div class="form-field"><label>⚖️ 體重(kg)：</label><input type="number" id="weight" value="65" step="1" style="width:100px"></div>
+            <div class="form-field"><label>📊 BMI：</label><span id="bmiValue" style="font-weight:bold;">23.9</span></div>
+        </div>
+        <div id="questionsContainer" class="question-grid"></div>
+        <div style="text-align:center"><button id="submitBtn" class="primary">✅ 解讀風險 & 產生篩查建議</button></div>
+    </div>
+
+    <div id="resultArea" class="result-area"></div>
+    <div id="tabPanel" class="tab-section" style="display: none;">
+        <div class="tab-buttons" id="tabButtons"></div>
+        <div id="tabContents"></div>
+    </div>
+    <footer>★ 閱讀指引：一般風險 — 保持健康生活定期體檢；中等風險 — 改善習慣並遵循篩查；高危風險 — 務必加強監測及專科追蹤。</footer>
+</div>
+
+<script>
+    // ---------- 定義所有問卷問題 (完全遵照例子 1~19 項 + 額外補充高危因素) 繁體中文版，詞彙已按要求修改 ----------
+    const questionsList = [
+        "1. 您平時吸煙嗎？", "2. 您平時喝酒嗎？",
+        "3. 您最近是否進行過人類乳突病毒（HPV）檢測？結果如何？",
+        "4. 您最近是否進行過乙型肝炎/丙型肝炎病毒（HBV/HCV）檢測？結果如何？",
+        "5. 您最近是否進行過幽門螺旋桿菌（HP）檢測？結果如何？",
+        "6. 您是否經常食用新鮮的蔬菜/水果？",
+        "7. 您是否經常食用紅肉（例如豬肉、牛肉、羊肉等）？",
+        "8. 您是否喜歡食用燙食或飲用燙茶？",
+        "9. 您是否在業餘時間主動參加中等強度以上的體育鍛鍊？",
+        "10. 是否有長期職業接觸致癌物？（石棉、苯、鈾等）",
+        "11. 您是否患有慢性阻塞性肺病或瀰漫性肺纖維化？",
+        "12. 您是否患有家族性腺瘤性息肉病（FAP）、遺傳性非息肉病性結直腸癌（HNPCC）、長期潰瘍性結腸炎？",
+        "13. 您是否患有中重度萎縮性胃炎、慢性胃潰瘍、胃息肉、胃粘膜巨大皺褶徵、胃的異型增生或者中重度腸化生？",
+        "14. 您是否患有肝硬化、藥物性肝損？",
+        "15. 您是否患有反流性食道炎、巴雷特食道？",
+        "16. 您的一級或二級親屬是否曾患惡性腫瘤？",
+        "17. 您是否有乳癌/卵巢癌家族史？（或遺傳BRCA突變）",
+        "18. 您是否30歲前接受過胸部放療？",
+        "19. 您是否患有慢性肝炎（乙型肝炎/丙型肝炎）病毒帶原？",
+        "20. 您是否有前列腺癌家族史或PSA基礎值>1μg/L？【男性】"
+    ];
+    // 選項映射
+    const optionsMap = {
+        "1. 您平時吸煙嗎？": ["從不", "已戒煙", "吸煙"],
+        "2. 您平時喝酒嗎？": ["幾乎從不", "偶爾", "經常"],
+        "3. 您最近是否進行過人類乳突病毒（HPV）檢測？結果如何？": ["陽性", "陰性", "未查過"],
+        "4. 您最近是否進行過乙型肝炎/丙型肝炎病毒（HBV/HCV）檢測？結果如何？": ["陽性", "陰性", "未查過"],
+        "5. 您最近是否進行過幽門螺旋桿菌（HP）檢測？結果如何？": ["陽性", "陰性", "未查過"],
+        "6. 您是否經常食用新鮮的蔬菜/水果？": ["幾乎從不", "偶爾", "經常"],
+        "7. 您是否經常食用紅肉（例如豬肉、牛肉、羊肉等）？": ["幾乎從不", "偶爾", "經常"],
+        "8. 您是否喜歡食用燙食或飲用燙茶？": ["是", "否"],
+        "9. 您是否在業餘時間主動參加中等強度以上的體育鍛鍊？": ["幾乎從不", "偶爾", "經常"],
+        "10. 是否有長期職業接觸致癌物？（石棉、苯、鈾等）": ["是", "否"],
+        "11. 您是否患有慢性阻塞性肺病或瀰漫性肺纖維化？": ["不知道", "是", "否"],
+        "12. 您是否患有家族性腺瘤性息肉病（FAP）、遺傳性非息肉病性結直腸癌（HNPCC）、長期潰瘍性結腸炎？": ["不知道", "是", "否"],
+        "13. 您是否患有中重度萎縮性胃炎、慢性胃潰瘍、胃息肉、胃粘膜巨大皺褶徵、胃的異型增生或者中重度腸化生？": ["不知道", "是", "否"],
+        "14. 您是否患有肝硬化、藥物性肝損？": ["不知道", "是", "否"],
+        "15. 您是否患有反流性食道炎、巴雷特食道？": ["不知道", "是", "否"],
+        "16. 您的一級或二級親屬是否曾患惡性腫瘤？": ["是", "否"],
+        "17. 您是否有乳癌/卵巢癌家族史？（或遺傳BRCA突變）": ["是", "否"],
+        "18. 您是否30歲前接受過胸部放療？": ["是", "否"],
+        "19. 您是否患有慢性肝炎（乙型肝炎/丙型肝炎）病毒帶原？": ["是", "否"],
+        "20. 您是否有前列腺癌家族史或PSA基礎值>1μg/L？【男性】": ["是", "否", "不適用（女性）"]
+    };
+
+    let answers = {};   // 儲存各問題選中值
+
+    // 渲染問卷
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        questionsList.forEach((q, idx) => {
+            const opts = optionsMap[q] || ["是","否"];
+            const div = document.createElement('div');
+            div.className = 'q-item';
+            div.innerHTML = `<div class="q-text">${q}</div><div class="options" id="opt-${idx}"></div>`;
+            const optDiv = div.querySelector('.options');
+            opts.forEach(opt => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="radio" name="q${idx}" value="${opt}"> ${opt}`;
+                optDiv.appendChild(label);
+            });
+            container.appendChild(div);
+            // 預設選第一個值
+            const firstRadio = optDiv.querySelector('input');
+            if(firstRadio) { firstRadio.checked = true; answers[q] = opts[0]; }
+            // 監聽變化
+            optDiv.querySelectorAll('input').forEach(radio => {
+                radio.addEventListener('change', (e) => { if(e.target.checked) answers[q] = e.target.value; });
+            });
+        });
+    }
+
+    // 更新BMI
+    function updateBMI() {
+        let h = parseFloat(document.getElementById('height').value) / 100;
+        let w = parseFloat(document.getElementById('weight').value);
+        if(h>0 && w>0) { let bmi = (w/(h*h)).toFixed(1); document.getElementById('bmiValue').innerText = bmi; return bmi; }
+        return "0";
+    }
+    document.getElementById('height').addEventListener('input', updateBMI);
+    document.getElementById('weight').addEventListener('input', updateBMI);
+
+    // 風險評估核心邏輯 (基於高危因素) 詞彙同步修改
+    function evaluateRisk(age, gender, formAnswers) {
+        // 提取關鍵選項
+        const smoke = formAnswers["1. 您平時吸煙嗎？"] || "從不";
+        const alcohol = formAnswers["2. 您平時喝酒嗎？"] || "幾乎從不";
+        const hpv = formAnswers["3. 您最近是否進行過人類乳突病毒（HPV）檢測？結果如何？"];
+        const hepB = formAnswers["4. 您最近是否進行過乙型肝炎/丙型肝炎病毒（HBV/HCV）檢測？結果如何？"];
+        const hp = formAnswers["5. 您最近是否進行過幽門螺旋桿菌（HP）檢測？結果如何？"];
+        const redMeat = formAnswers["7. 您是否經常食用紅肉（例如豬肉、牛肉、羊肉等）？"];
+        const hotFood = formAnswers["8. 您是否喜歡食用燙食或飲用燙茶？"];
+        const exercise = formAnswers["9. 您是否在業餘時間主動參加中等強度以上的體育鍛鍊？"];
+        const occupationCarc = formAnswers["10. 是否有長期職業接觸致癌物？（石棉、苯、鈾等）"];
+        const copd = formAnswers["11. 您是否患有慢性阻塞性肺病或瀰漫性肺纖維化？"];
+        const fap = formAnswers["12. 您是否患有家族性腺瘤性息肉病（FAP）、遺傳性非息肉病性結直腸癌（HNPCC）、長期潰瘍性結腸炎？"];
+        const gastritisSevere = formAnswers["13. 您是否患有中重度萎縮性胃炎、慢性胃潰瘍、胃息肉、胃粘膜巨大皺褶徵、胃的異型增生或者中重度腸化生？"];
+        const cirrhosis = formAnswers["14. 您是否患有肝硬化、藥物性肝損？"];
+        const barrett = formAnswers["15. 您是否患有反流性食道炎、巴雷特食道？"];
+        const familyCancer = formAnswers["16. 您的一級或二級親屬是否曾患惡性腫瘤？"];
+        const bcFamily = formAnswers["17. 您是否有乳癌/卵巢癌家族史？（或遺傳BRCA突變）"];
+        const chestRad = formAnswers["18. 您是否30歲前接受過胸部放療？"];
+        const chronicHep = formAnswers["19. 您是否患有慢性肝炎（乙型肝炎/丙型肝炎）病毒帶原？"];
+        const prostateRisk = formAnswers["20. 您是否有前列腺癌家族史或PSA基礎值>1μg/L？【男性】"];
+
+        // 肺癌高危: 吸煙≥20包/年（簡化：吸煙選項為「吸煙」視為高危） + 職業暴露/家族史/COPD
+        let lungRisk = "一般風險";
+        if(smoke === "吸煙" || occupationCarc === "是" || familyCancer === "是" || copd === "是") lungRisk = "高危風險";
+        else if(smoke === "已戒煙" && (age>=50)) lungRisk = "中等風險";
+        
+        // 胃癌高危: 幽門螺旋桿菌陽性 + 萎縮性胃炎/家族史/高鹽飲食(紅肉經常等)
+        let gastricRisk = "一般風險";
+        if(hp === "陽性" || gastritisSevere === "是" || familyCancer === "是" || (redMeat==="經常" && alcohol==="經常")) gastricRisk = "高危風險";
+        else if(hp === "未查過" && (redMeat==="偶爾")) gastricRisk = "中等風險";
+        
+        // 肝癌: 慢性肝炎陽性/肝硬化/肝癌家族史/過度飲酒
+        let liverRisk = "一般風險";
+        if(chronicHep === "是" || cirrhosis === "是" || familyCancer === "是" || alcohol === "經常") liverRisk = "高危風險";
+        else if(hepB === "陽性" || alcohol === "偶爾") liverRisk = "中等風險";
+        
+        // 結直腸癌: FAP/林奇/息肉史/家族史/紅肉多+缺乏運動
+        let colorectalRisk = "一般風險";
+        if(fap === "是" || familyCancer === "是" || (redMeat==="經常" && exercise==="幾乎從不")) colorectalRisk = "高危風險";
+        else if(redMeat==="經常" || (age>=45 && familyCancer==="是")) colorectalRisk = "中等風險";
+        
+        // 食道癌: 燙食/飲酒/吸煙/反流性食道炎/家族史
+        let esophagealRisk = "一般風險";
+        if(hotFood === "是" || alcohol === "經常" || barrett === "是" || familyCancer === "是") esophagealRisk = "高危風險";
+        else if((hotFood === "是" && alcohol==="偶爾")) esophagealRisk = "中等風險";
+        
+        // 乳癌(女性重點關注): BC家族史 / 胸部放療 / BRCA / 小葉增生史(問卷無但依靠家族史+放療)
+        let breastRisk = "一般風險";
+        if(gender === "女") {
+            if(bcFamily === "是" || chestRad === "是" || familyCancer === "是") breastRisk = "高危風險";
+            else if(age>=40) breastRisk = "中等風險";
+        } else { breastRisk = "不適用"; }
+        
+        // 前列腺癌（僅男性）
+        let prostateRiskLevel = "一般風險";
+        if(gender === "男") {
+            if(prostateRisk === "是" || familyCancer === "是") prostateRiskLevel = "高危風險";
+            else if(age>=50) prostateRiskLevel = "中等風險";
+        } else { prostateRiskLevel = "不適用"; }
+        
+        // 子宮頸癌（女性結合HPV）
+        let cervixRisk = "一般風險";
+        if(gender === "女") {
+            if(hpv === "陽性") cervixRisk = "高危風險";
+            else if(hpv === "未查過" && age>=30) cervixRisk = "中等風險";
+        } else { cervixRisk = "不適用"; }
+        
+        return { lungRisk, gastricRisk, liverRisk, colorectalRisk, esophagealRisk, breastRisk, prostateRiskLevel, cervixRisk };
+    }
+
+    // 產生篩查建議(參照推薦方法) 繁體中文，詞彙已調整
+    function getScreeningAdvice(risks, age, gender) {
+        const advices = {};
+        // 肺癌
+        if(risks.lungRisk === "高危風險") advices.lung = "⚠️ 高危風險：強烈建議遠離煙草/有毒環境，多運動，多食新鮮蔬果。40歲以後每年進行肺部低劑量螺旋CT（LDCT）檢查，直至74歲。";
+        else if(risks.lungRisk === "中等風險") advices.lung = "中等風險：戒煙限酒，增強體質，40歲後可諮詢醫師是否進行LDCT篩查。";
+        else advices.lung = "一般風險：保持健康生活方式，常規體檢即可。";
+        // 胃癌
+        if(risks.gastricRisk === "高危風險") advices.gastric = "高危風險：建議戒煙限酒，避免高鹽醃製食物，進行幽門螺旋桿菌根除治療（若陽性），進行血清胃蛋白酶原I/II、胃泌素17及Hp抗體檢測，必要時胃鏡檢查。";
+        else if(risks.gastricRisk === "中等風險") advices.gastric = "中等風險：改善飲食，減少紅肉攝取，可每2~3年進行幽門螺旋桿菌檢測，依醫師建議做胃鏡。";
+        else advices.gastric = "一般風險：規律飲食，出現不適及時就醫。";
+        // 肝癌
+        if(risks.liverRisk === "高危風險") advices.liver = "高危風險：戒酒，避免黴變食物，男性35歲/女性45歲後聯合血清甲胎蛋白(AFP)和肝臟B超每6個月一次。";
+        else if(risks.liverRisk === "中等風險") advices.liver = "中等風險：控制飲酒，定期檢測肝功能及病毒指標，每年1次腹部超音波。";
+        else advices.liver = "一般風險：無需特殊篩查，注意護肝。";
+        // 結直腸癌
+        if(risks.colorectalRisk === "高危風險") advices.colorectal = "高危風險：40歲起至少進行一次大腸鏡檢查，或者每年肛門指檢+糞便潛血試驗(FOBT)，陽性者進一步大腸鏡。多食粗纖維。";
+        else if(risks.colorectalRisk === "中等風險") advices.colorectal = "中等風險：45歲起進行大腸鏡篩查或每年FOBT，減少紅肉及加工肉品。";
+        else advices.colorectal = "一般風險：50歲起定期體檢，注意排便習慣。";
+        // 食道癌
+        if(risks.esophagealRisk === "高危風險") advices.esophageal = "高危風險：避免過燙飲食，戒煙酒，近期接受一次內視鏡檢查。";
+        else if(risks.esophagealRisk === "中等風險") advices.esophageal = "中等風險：改變熱燙飲食習慣，如有胃食道逆流症狀可諮詢胃鏡。";
+        else advices.esophageal = "一般風險：保持健康飲食。";
+        // 乳癌
+        if(risks.breastRisk === "高危風險") advices.breast = "高危風險：乳房X光攝影(钼靶)+乳房超音波聯合篩查，25歲後每6~12個月一次；必要時MRI。";
+        else if(risks.breastRisk === "中等風險") advices.breast = "中等風險：40歲起每年1次乳房钼靶或超音波。";
+        else advices.breast = gender==="女" ? "一般風險：定期自我檢查，依年齡行常規乳房檢查。" : "不適用";
+        // 前列腺癌 (男)
+        if(gender === "男") {
+            if(risks.prostateRiskLevel === "高危風險") advices.prostate = "高危風險：每年檢測血清PSA，必要時肛門指檢。";
+            else if(risks.prostateRiskLevel === "中等風險") advices.prostate = "中等風險：50歲起每2年檢測PSA。";
+            else advices.prostate = "一般風險：常規健康體檢即可。";
+        } else advices.prostate = "不適用";
+        // 子宮頸癌
+        if(gender === "女") {
+            if(risks.cervixRisk === "高危風險") advices.cervix = "高危風險：子宮頸細胞學+HPV檢測聯合篩查，每1年一次，若陽性需陰道鏡。";
+            else if(risks.cervixRisk === "中等風險") advices.cervix = "中等風險：30歲後每3年子宮頸細胞學或每5年HPV檢測。";
+            else advices.cervix = "一般風險：依指引定期子宮頸篩查。";
+        } else advices.cervix = "不適用";
+        
+        return advices;
+    }
+
+    // 構建獨立分頁 (每種癌症一個頁面)
+    function buildTabs(risks, screeningAdvice, age, gender) {
+        const panel = document.getElementById('tabPanel');
+        const btnsDiv = document.getElementById('tabButtons');
+        const contentsDiv = document.getElementById('tabContents');
+        panel.style.display = 'block';
+        btnsDiv.innerHTML = '';
+        contentsDiv.innerHTML = '';
+        
+        const cancerTypes = [
+            { key: "lung", name: "🫁 肺癌", risk: risks.lungRisk, advice: screeningAdvice.lung },
+            { key: "gastric", name: "🍽️ 胃癌", risk: risks.gastricRisk, advice: screeningAdvice.gastric },
+            { key: "liver", name: "🍃 肝癌", risk: risks.liverRisk, advice: screeningAdvice.liver },
+            { key: "colorectal", name: "💩 結直腸癌", risk: risks.colorectalRisk, advice: screeningAdvice.colorectal },
+            { key: "esophageal", name: "🥘 食道癌", risk: risks.esophagealRisk, advice: screeningAdvice.esophageal },
+            { key: "breast", name: "🌸 乳癌", risk: risks.breastRisk, advice: screeningAdvice.breast },
+            { key: "prostate", name: "🧔 前列腺癌", risk: gender==="男" ? risks.prostateRiskLevel : "不適用", advice: screeningAdvice.prostate },
+            { key: "cervix", name: "🔬 子宮頸癌", risk: gender==="女" ? risks.cervixRisk : "不適用", advice: screeningAdvice.cervix }
+        ].filter(c => c.risk !== "不適用");
+        
+        cancerTypes.forEach((cancer, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'tab-btn';
+            if(idx === 0) btn.classList.add('active');
+            btn.textContent = `${cancer.name}  ${cancer.risk}`;
+            btn.dataset.tab = cancer.key;
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active-content'));
+                document.getElementById(`tab-${cancer.key}`).classList.add('active-content');
+            });
+            btnsDiv.appendChild(btn);
+            
+            const riskClass = cancer.risk === "高危風險" ? "high" : (cancer.risk === "中等風險" ? "medium" : "low");
+            const contentDiv = document.createElement('div');
+            contentDiv.id = `tab-${cancer.key}`;
+            contentDiv.className = 'tab-content';
+            if(idx === 0) contentDiv.classList.add('active-content');
+            contentDiv.innerHTML = `<div class="suggestion-card">
+                <h3>${cancer.name} <span class="risk-badge ${riskClass}">${cancer.risk}</span></h3>
+                <p><strong>📋 篩查建議：</strong><br>${cancer.advice}</p>
+                ${cancer.risk === "高危風險" ? '<p style="margin-top:0.6rem;color:#c44536;">⚠️ 請您務必重視，改善生活方式並按時完成專項檢查。</p>' : ''}
+            </div>`;
+            contentsDiv.appendChild(contentDiv);
+        });
+    }
+    
+    // 收集表單答案
+    function collectAnswers() {
+        let collected = {};
+        for(let i=0; i<questionsList.length; i++) {
+            let radios = document.getElementsByName(`q${i}`);
+            for(let r of radios) if(r.checked) { collected[questionsList[i]] = r.value; break; }
+        }
+        return collected;
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+        const age = parseInt(document.getElementById('age').value);
+        const gender = document.getElementById('gender').value;
+        const answersObj = collectAnswers();
+        if(age<18 || age>75) { alert("年齡請限定18~75歲"); return; }
+        const risks = evaluateRisk(age, gender, answersObj);
+        const screeningAdvice = getScreeningAdvice(risks, age, gender);
+        
+        const resultDiv = document.getElementById('resultArea');
+        resultDiv.style.display = 'block';
+        let summaryHtml = `<strong>📊 評估報告 · 年齡 ${age}歲 · ${gender}</strong><br>`;
+        summaryHtml += `肺癌:${risks.lungRisk}  胃癌:${risks.gastricRisk}  肝癌:${risks.liverRisk}  結直腸癌:${risks.colorectalRisk}  食道癌:${risks.esophagealRisk}`;
+        if(gender==='女') summaryHtml += `  乳癌:${risks.breastRisk}  子宮頸癌:${risks.cervixRisk}`;
+        else summaryHtml += `  前列腺癌:${risks.prostateRiskLevel}`;
+        summaryHtml += `<br>✨ 根據您的個人風險，為您提供分頁防癌篩查建議。`;
+        resultDiv.innerHTML = summaryHtml;
+        
+        buildTabs(risks, screeningAdvice, age, gender);
+        window.scrollTo({ top: resultDiv.offsetTop-20, behavior: 'smooth' });
+    });
+    
+    renderQuestions();
+    updateBMI();
+</script>
+</body>
+</html>
